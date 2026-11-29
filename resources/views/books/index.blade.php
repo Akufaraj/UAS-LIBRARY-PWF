@@ -8,6 +8,26 @@
         <a href="{{ route('books.create') }}" class="btn btn-primary">Tambah Buku</a>
     </div>
 
+    <form method="GET" action="{{ route('books.index') }}" class="row g-2 mb-3">
+        <div class="col-md-5">
+            <input type="text" name="search" value="{{ request('search') }}" class="form-control" placeholder="Cari judul atau penulis...">
+        </div>
+        <div class="col-md-4">
+        <select name="category_id" class="form-select">
+                <option value="">Semua Kategori</option>
+                @foreach ($categories as $category)
+                    <option value="{{ $category->id }}" {{ request('category_id') == $category->id ? 'selected' : '' }}>
+                        {{ $category->name }}
+                    </option>
+                @endforeach
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-primary w-100">Filter</button>
+            <a href="{{ route('books.index') }}" class="btn btn-outline-secondary">Reset</a>
+        </div>
+    </form>
+
     <div class="card">
         <div class="card-body">
             <div class="table-responsive">
@@ -53,5 +73,9 @@
                 </table>
             </div>
         </div>
+    </div>
+
+    <div class="mt-3">
+        {{ $books->links() }}
     </div>
 @endsection

@@ -10,12 +10,26 @@ use Illuminate\View\View;
 
 class BookController extends Controller
 {
-    public function index(): View
-    {
-        $books = Book::with('category')->orderBy('title')->get();
+    public function index(Request $request)
+{
+    $books = Book::with('category')
+        ->when($request->filled('search'), function ($query) use ($request) {
+            $query->where(function ($q) use ($request) {
+                $q->where('title', 'like', '%' . $request->search . '%')
+                ->orWhere('author', 'like', '%' . $request->search . '%');
+            });
+        })
+        ->when($request->filled('category_id'), function ($query) use ($request) {
+            $query->where('category_id', $request->category_id);
+        })
+        ->latest()
+        ->paginate(10)
+        ->withQueryString();
 
-        return view('books.index', compact('books'));
-    }
+    $categories = Category::orderBy('name')->get();
+
+    return view('books.index', compact('books', 'categories'));
+}
 
     public function create(): View
     {

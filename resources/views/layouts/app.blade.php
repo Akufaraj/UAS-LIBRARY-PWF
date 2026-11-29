@@ -80,7 +80,7 @@
     <footer class="footer-perpustakaan">
         <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
             <span>SISTEM INFORMASI <strong class="footer-accent">PERPUSTAKAAN</strong></span>
-            <span>&copy; {{ date('Y') }} KATALOG & SIRKULASI</span>
+            <span>&copy; {{ date('Y') }} PROJECT PWF KEL. 2 5C</span>
         </div>
     </footer>
 
