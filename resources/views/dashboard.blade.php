@@ -35,7 +35,7 @@
                 <div class="card-body">
                     <div class="fs-2 fw-bold">{{ $activeBorrowings }}</div>
                     <div class="text-muted">Sedang Dipinjam</div>
-                    <small class="text-muted">{{ $activeCopies }} eksemplar</small>
+                    <small class="text-muted">{{ $activeCopies }} jilid</small>
                 </div>
             </div>
         </div>
